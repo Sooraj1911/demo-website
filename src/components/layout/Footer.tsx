@@ -1,169 +1,210 @@
-"use client";
-
-import React from "react";
-import { ArrowUp } from "lucide-react";
-import { BRAND_CONFIG } from "@/data/brand";
-import { scrollToSection } from "@/components/animations/SmoothScroll";
-
-function InstagramIcon() {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className="h-4 w-4"
-      aria-hidden="true"
-    >
-      <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
-      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-      <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
-    </svg>
-  );
-}
-
-function XIcon() {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className="h-4 w-4"
-      aria-hidden="true"
-    >
-      <path d="M4 4l11.733 16h4.267l-11.733 -16z" />
-      <path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772" />
-    </svg>
-  );
-}
-
-function YouTubeIcon() {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className="h-4 w-4"
-      aria-hidden="true"
-    >
-      <path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17" />
-      <path d="m10 15 5-3-5-3v6Z" />
-    </svg>
-  );
-}
+import React, { useRef, useState } from "react";
+import { Link } from "react-router-dom";
+import { ArrowUp, ArrowRight, Check } from "lucide-react";
+import { gsap, useGSAP, GSAP_EASE } from "@/utils/gsapConfig";
+import { MagneticButton } from "@/components/animations/MagneticButton";
+import { scrollToTarget } from "@/components/animations/SmoothScroll";
+import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 
 export function Footer() {
-  const handleLinkClick = (
-    e: React.MouseEvent<HTMLAnchorElement>,
-    href: string
-  ) => {
-    if (href.startsWith("#")) {
-      e.preventDefault();
-      scrollToSection(href);
-    }
-  };
+  const footerRef = useRef<HTMLElement>(null);
+  const [email, setEmail] = useState("");
+  const [subscribed, setSubscribed] = useState(false);
+  const prefersReducedMotion = usePrefersReducedMotion();
 
-  const socialIcons = [
-    { label: "Instagram", Icon: InstagramIcon, href: "#philosophy" },
-    { label: "X / Twitter", Icon: XIcon, href: "#philosophy" },
-    { label: "YouTube", Icon: YouTubeIcon, href: "#philosophy" },
-  ];
+  useGSAP(
+    () => {
+      if (prefersReducedMotion || !footerRef.current) return;
+      const items = footerRef.current.querySelectorAll("[data-footer-reveal]");
+      gsap.from(items, {
+        y: 26,
+        opacity: 0,
+        duration: 0.8,
+        stagger: 0.08,
+        ease: GSAP_EASE.ui,
+        scrollTrigger: {
+          trigger: footerRef.current,
+          start: "top 85%",
+          once: true,
+        },
+      });
+    },
+    { scope: footerRef, dependencies: [prefersReducedMotion] }
+  );
+
+  const handleSubscribe = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!email.trim()) return;
+    setSubscribed(true);
+    setEmail("");
+  };
 
   return (
     <footer
       id="footer"
-      className="border-t border-[#1D1D1F]/10 bg-[#F5F5F7] py-14 text-[#1D1D1F]"
+      ref={footerRef}
+      className="relative overflow-hidden border-t border-[#F5F0E8]/10 bg-[#0B0B0D] text-[#F5F0E8]"
     >
-      <div className="mx-auto max-w-[1200px] px-6">
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
-          {/* Brand Column */}
-          <div className="md:col-span-5">
-            <div className="flex items-center gap-2">
-              <span className="inline-block h-2 w-2 rounded-full bg-[#1D1D1F]" />
-              <span className="text-sm font-semibold tracking-[0.2em] uppercase">
-                {BRAND_CONFIG.name}
+      {/* Ambient Closing Statement */}
+      <div className="relative border-b border-[#F5F0E8]/10 py-24 text-center md:py-32">
+        <div className="pointer-events-none absolute top-1/2 left-1/2 h-[360px] w-[360px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#C6A675]/14 blur-[110px]" />
+
+        <div className="relative z-10 mx-auto max-w-3xl px-6">
+          <p
+            data-footer-reveal
+            className="text-[11px] font-medium tracking-[0.3em] uppercase text-[#C6A675]"
+          >
+            MAISON KOVA
+          </p>
+          <h2
+            data-footer-reveal
+            className="mt-4 text-display-lg font-light text-[#F5F0E8]"
+          >
+            Find Your Invisible Signature.
+          </h2>
+          <div data-footer-reveal className="mt-9">
+            <MagneticButton
+              variant="gold"
+              onClick={() => scrollToTarget("#collection")}
+            >
+              <span>Explore the Collection</span>
+              <ArrowRight className="h-3.5 w-3.5" />
+            </MagneticButton>
+          </div>
+        </div>
+      </div>
+
+      {/* Footer Navigation & Newsletter */}
+      <div className="mx-auto max-w-[1440px] px-6 py-16 md:px-12">
+        <div className="grid grid-cols-1 gap-12 md:grid-cols-12">
+          <div data-footer-reveal className="md:col-span-4">
+            <div className="flex items-center gap-3">
+              <span className="h-2 w-2 rounded-full bg-[#C6A675]" />
+              <span className="text-xs font-medium tracking-[0.3em] uppercase">
+                MAISON KOVA
               </span>
             </div>
-            <p className="mt-3 max-w-sm text-xs leading-relaxed text-[#6E6E73]">
-              {BRAND_CONFIG.description}
+            <p className="mt-4 max-w-xs text-xs leading-relaxed text-[#9A9389]">
+              Haute Parfumerie demonstration storefront. Small-batch extraits
+              crafted for presence and memory.
             </p>
-            <div className="mt-5 flex items-center gap-2.5">
-              {socialIcons.map(({ label, Icon, href }) => (
-                <a
-                  key={label}
-                  href={href}
-                  onClick={(e) => handleLinkClick(e, href)}
-                  aria-label={label}
-                  className="flex h-8 w-8 items-center justify-center rounded-full border border-[#1D1D1F]/15 text-[#1D1D1F]/70 transition-colors hover:border-[#1D1D1F] hover:text-[#1D1D1F]"
-                >
-                  <Icon />
+            <p className="mt-4 text-xs text-[#E2D5C3]/70">
+              concierge@maisonkova.demo
+            </p>
+          </div>
+
+          <div data-footer-reveal className="md:col-span-2">
+            <p className="text-[11px] tracking-[0.22em] uppercase text-[#C6A675]">
+              Fragrances
+            </p>
+            <ul className="mt-4 space-y-2.5 text-xs text-[#9A9389]">
+              <li>
+                <Link to="/product/noir-absolu" className="hover:text-[#F5F0E8]">
+                  Noir Absolu
+                </Link>
+              </li>
+              <li>
+                <Link to="/product/oud-imperial" className="hover:text-[#F5F0E8]">
+                  Oud Impérial
+                </Link>
+              </li>
+              <li>
+                <Link to="/product/velvet-rose" className="hover:text-[#F5F0E8]">
+                  Velvet Rose
+                </Link>
+              </li>
+              <li>
+                <Link to="/product/amber-mystique" className="hover:text-[#F5F0E8]">
+                  Amber Mystique
+                </Link>
+              </li>
+              <li>
+                <Link to="/product/citrus-eclat" className="hover:text-[#F5F0E8]">
+                  Citrus Éclat
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          <div data-footer-reveal className="md:col-span-2">
+            <p className="text-[11px] tracking-[0.22em] uppercase text-[#C6A675]">
+              Client Care
+            </p>
+            <ul className="mt-4 space-y-2.5 text-xs text-[#9A9389]">
+              <li>
+                <a href="#footer" className="hover:text-[#F5F0E8]">
+                  Shipping & Returns
                 </a>
-              ))}
-            </div>
+              </li>
+              <li>
+                <a href="#footer" className="hover:text-[#F5F0E8]">
+                  Privacy Policy
+                </a>
+              </li>
+              <li>
+                <a href="#footer" className="hover:text-[#F5F0E8]">
+                  Terms & Conditions
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://instagram.com"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="hover:text-[#F5F0E8]"
+                >
+                  Instagram
+                </a>
+              </li>
+            </ul>
           </div>
 
-          {/* Product Navigation */}
-          <div className="md:col-span-3">
-            <p className="text-xs font-semibold text-[#1D1D1F]">
-              Instruments
+          {/* Newsletter */}
+          <div data-footer-reveal className="md:col-span-4">
+            <p className="text-[11px] tracking-[0.22em] uppercase text-[#C6A675]">
+              Private Dispatch
             </p>
-            <ul className="mt-3 space-y-2">
-              {BRAND_CONFIG.footer.links.products.map((link) => (
-                <li key={link.label}>
-                  <a
-                    href={link.href}
-                    onClick={(e) => handleLinkClick(e, link.href)}
-                    className="text-xs text-[#6E6E73] transition-colors hover:text-[#1D1D1F]"
-                  >
-                    {link.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* About & Contact */}
-          <div className="md:col-span-2">
-            <p className="text-xs font-semibold text-[#1D1D1F]">Studio</p>
-            <ul className="mt-3 space-y-2">
-              {BRAND_CONFIG.footer.links.company.map((link) => (
-                <li key={link.label}>
-                  <a
-                    href={link.href}
-                    onClick={(e) => handleLinkClick(e, link.href)}
-                    className="text-xs text-[#6E6E73] transition-colors hover:text-[#1D1D1F]"
-                  >
-                    {link.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Back to Top */}
-          <div className="flex items-start md:col-span-2 md:justify-end">
-            <button
-              type="button"
-              onClick={() => scrollToSection("#top")}
-              className="group inline-flex items-center gap-2 rounded-full border border-[#1D1D1F]/15 bg-white px-4 py-2 text-xs font-medium text-[#1D1D1F] transition-colors hover:border-[#1D1D1F] cursor-pointer"
-            >
-              <span>Back to Top</span>
-              <ArrowUp className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-y-0.5" />
-            </button>
+            <p className="mt-3 text-xs text-[#9A9389]">
+              Receive early invitations to seasonal extrait releases.
+            </p>
+            {subscribed ? (
+              <div className="mt-4 flex items-center gap-2 border border-[#C6A675]/40 px-4 py-3 text-xs text-[#C6A675]">
+                <Check className="h-4 w-4" />
+                <span>Subscribed to Maison KOVA dispatches (demo).</span>
+              </div>
+            ) : (
+              <form onSubmit={handleSubscribe} className="mt-4 flex">
+                <input
+                  type="email"
+                  required
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="Email address"
+                  className="w-full border border-[#F5F0E8]/20 bg-[#171719] px-4 py-3 text-xs text-[#F5F0E8] placeholder:text-[#9A9389] focus:border-[#C6A675] focus:outline-none"
+                />
+                <button
+                  type="submit"
+                  className="border border-l-0 border-[#C6A675] bg-[#C6A675] px-5 text-[11px] font-medium tracking-[0.18em] uppercase text-[#0B0B0D] transition-colors hover:bg-[#D9BF94] cursor-pointer"
+                >
+                  Join
+                </button>
+              </form>
+            )}
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col justify-between gap-4 border-t border-[#1D1D1F]/10 pt-6 text-xs text-[#6E6E73] sm:flex-row sm:items-center">
-          <p>{BRAND_CONFIG.footer.copyright}</p>
-          <p>Bengaluru · Zurich</p>
+        <div className="mt-14 flex flex-col items-start justify-between gap-4 border-t border-[#F5F0E8]/10 pt-8 text-xs text-[#9A9389] sm:flex-row sm:items-center">
+          <p>
+            © {new Date().getFullYear()} Maison KOVA. Demonstration prototype only.
+          </p>
+          <button
+            type="button"
+            onClick={() => scrollToTarget("#top")}
+            className="inline-flex items-center gap-2 text-[11px] tracking-[0.2em] uppercase text-[#F5F0E8]/75 hover:text-[#C6A675] cursor-pointer"
+          >
+            <span>Back to Top</span>
+            <ArrowUp className="h-3.5 w-3.5" />
+          </button>
         </div>
       </div>
     </footer>

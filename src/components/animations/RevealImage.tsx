@@ -1,11 +1,6 @@
-"use client";
-
-import React, { useEffect, useRef } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import React, { useRef } from "react";
+import { gsap, useGSAP, GSAP_EASE } from "@/utils/gsapConfig";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
-
-gsap.registerPlugin(ScrollTrigger);
 
 interface RevealImageProps {
   src: string;
@@ -28,20 +23,20 @@ export function RevealImage({
   const imgRef = useRef<HTMLImageElement>(null);
   const prefersReducedMotion = usePrefersReducedMotion();
 
-  useEffect(() => {
-    const container = containerRef.current;
-    const img = imgRef.current;
-    if (!container || !img || prefersReducedMotion) return;
+  useGSAP(
+    () => {
+      const container = containerRef.current;
+      const img = imgRef.current;
+      if (!container || !img || prefersReducedMotion) return;
 
-    const ctx = gsap.context(() => {
       gsap.fromTo(
         container,
-        { clipPath: "inset(8% 0% 8% 0%)", opacity: 0.2 },
+        { clipPath: "inset(10% 0% 10% 0%)", opacity: 0.15 },
         {
           clipPath: "inset(0% 0% 0% 0%)",
           opacity: 1,
-          duration: 1.1,
-          ease: "power3.out",
+          duration: 1.15,
+          ease: GSAP_EASE.ui,
           scrollTrigger: {
             trigger: container,
             start: "top 85%",
@@ -53,10 +48,10 @@ export function RevealImage({
       if (parallax) {
         gsap.fromTo(
           img,
-          { scale: 1.08, yPercent: -4 },
+          { scale: 1.1, yPercent: -5 },
           {
-            scale: 1.08,
-            yPercent: 4,
+            scale: 1.1,
+            yPercent: 5,
             ease: "none",
             scrollTrigger: {
               trigger: container,
@@ -72,8 +67,8 @@ export function RevealImage({
           { scale: 1.08 },
           {
             scale: 1,
-            duration: 1.2,
-            ease: "power3.out",
+            duration: 1.25,
+            ease: GSAP_EASE.ui,
             scrollTrigger: {
               trigger: container,
               start: "top 85%",
@@ -82,13 +77,16 @@ export function RevealImage({
           }
         );
       }
-    }, containerRef);
-
-    return () => ctx.revert();
-  }, [parallax, prefersReducedMotion]);
+    },
+    { scope: containerRef, dependencies: [parallax, prefersReducedMotion] }
+  );
 
   return (
-    <div ref={containerRef} className={`overflow-hidden ${className}`}>
+    <div
+      ref={containerRef}
+      data-cursor="media"
+      className={`overflow-hidden ${className}`}
+    >
       <img
         ref={imgRef}
         src={src}

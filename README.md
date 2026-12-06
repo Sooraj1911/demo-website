@@ -1,110 +1,44 @@
-# KOVA Acoustics — Luxury Product Showcase & E-Commerce Prototype
+# MAISON KOVA — Cinematic GSAP Perfume E-Commerce Prototype
 
-A cinematic, editorial product showcase and interactive frontend e-commerce prototype built with **Next.js (TypeScript)**, **Tailwind CSS**, **GSAP + ScrollTrigger**, **Lenis**, **Motion**, and **Lucide React**.
+A luxury fragrance showcase and interactive e-commerce demonstration built with **React + Vite**, **TypeScript**, **Tailwind CSS**, **GSAP** (`ScrollTrigger`, `SplitText`, `Flip`, `@gsap/react`), **Lenis**, **Canvas 2D Atomizer Mist**, **React Router**, **Zustand**, and **Lucide React**.
 
-> **Note:** This is a standalone frontend demonstration using local state and dummy product data. No backend, external APIs, authentication, or real payment processing are included.
-
----
-
-## Quick Start
-
-1. **Install dependencies:**
-
-   ```bash
-   npm install
-   ```
-
-2. **Run the development server:**
-
-   ```bash
-   npm run dev
-   ```
-
-   Open [http://localhost:3000](http://localhost:3000) in your browser.
-
-3. **Build for production:**
-
-   ```bash
-   npm run build
-   npm start
-   ```
+> **Demonstration Notice:** All product specifications, pricing, and checkout flows are local frontend demonstrations. No backend or payment gateway is connected.
 
 ---
 
-## Project Architecture
+## Setup & Commands
 
-```text
-src/
-  app/
-    page.tsx              # Homepage assembling all 10 sections & interactive overlays
-    layout.tsx            # Font setup (Plus Jakarta Sans & Geist Mono), StoreProvider & SmoothScroll
-    globals.css           # Centralized CSS design tokens & theme variables
-  components/
-    layout/
-      Header.tsx          # Transparent-to-solid header, animated mobile menu, live bag counter
-      Footer.tsx          # Minimal footer with navigation & Lenis Back-to-Top
-    sections/
-      VideoHero.tsx       # Full-screen cinematic hero video with poster fallback & play/pause
-      FeaturedProduct.tsx # Flagship product launch with parallax & scale reveal
-      ProductStorytelling.tsx # 3-stage sticky GSAP ScrollTrigger storytelling (stacks on mobile)
-      ProductDetails.tsx  # Alternating editorial split-screen detail showcase & specs
-      ProductCollection.tsx # Responsive 4-product grid (4 cols desktop, 2 tablet, 1 mobile)
-      BrandStatement.tsx  # Full-width brand philosophy with parallax backdrop
-    products/
-      ProductCard.tsx     # Product card with hover zoom & secondary image crossfade
-      ProductQuickView.tsx # Animated modal with gallery, finish swatches & quantity selector
-    cart/
-      CartDrawer.tsx      # Slide-over shopping bag with live INR subtotal & empty state
-      DemoCheckout.tsx    # Demo order summary & simulated order confirmation
-    animations/
-      SmoothScroll.tsx    # Lenis + GSAP ScrollTrigger ticker synchronization
-      RevealText.tsx      # Scroll-triggered editorial typography reveal
-      RevealImage.tsx     # Clip-path image mask reveal & optional parallax
-      MagneticButton.tsx  # Pointer-fine desktop magnetic hover interaction
-    ui/
-      Button.tsx          # Reusable editorial button variants
-  data/
-    brand.ts              # Centralized brand identity, copy, navigation & footer links
-    products.ts           # Centralized 4-product catalog, storytelling stages & detail blocks
-  context/
-    StoreContext.tsx      # Local state for shopping bag, quick view & demo checkout
-  hooks/
-    useMediaQuery.ts
-    usePrefersReducedMotion.ts
-  lib/
-    format.ts             # INR currency formatter (Intl.NumberFormat en-IN)
-  types/
-    index.ts              # TypeScript interfaces
+```bash
+# Install dependencies
+npm install
+
+# Run local development server
+npm run dev
+
+# Type-check and build for production (outputs to dist/)
+npm run build
+
+# Preview production build
+npm run preview
 ```
 
 ---
 
-## Customization Guide
+## GSAP Animation Architecture
 
-### 1. Replacing Branding & Copy
-Edit [`src/data/brand.ts`](src/data/brand.ts):
-- Update `name`, `fullName`, `tagline`, and `description`.
-- Change `hero` headlines, CTA label, `videoSrc`, and `posterSrc`.
-- Update `statement` headline, description, and `backgroundImage`.
-- Modify `navigation` and `footer` links without touching component code.
+- **Centralized Plugin Setup ([src/utils/gsapConfig.ts](src/utils/gsapConfig.ts)):** Registers `ScrollTrigger`, `SplitText`, `Flip`, and `useGSAP` in one place with shared easing presets.
+- **Lenis + ScrollTrigger Sync ([src/components/animations/SmoothScroll.tsx](src/components/animations/SmoothScroll.tsx)):** Drives Lenis from `gsap.ticker` and updates `ScrollTrigger` on every scroll frame.
+- **Scene 01 — Cinematic Intro ([src/components/intro/CinematicIntro.tsx](src/components/intro/CinematicIntro.tsx)):** Timeline-driven mask reveal, `SplitText` headline, mute/unmute, progress bar, and `sessionStorage` once-per-session gating with instant **Skip Intro**.
+- **Scene 02 — Atomized Perfume Spray ([src/components/fragrance/PerfumeSprayCanvas.tsx](src/components/fragrance/PerfumeSprayCanvas.tsx)):** Pinned desktop `ScrollTrigger` sequence (`gsap.matchMedia`) driving a deterministic Canvas 2D cone mist of micro-droplets, plus an independent **Spray Essence** button.
+- **Scene 03 — Fragrance Notes Pyramid ([src/components/fragrance/FragranceNotes.tsx](src/components/fragrance/FragranceNotes.tsx)):** Interactive Top / Heart / Base tabs with background atmosphere transitions and staggered ingredient reveals.
+- **Scene 04 — Signature Product Storytelling ([src/components/products/ProductStorytelling.tsx](src/components/products/ProductStorytelling.tsx)):** 5-chapter pinned bottle storytelling for **NOIR ABSOLU** ending with size/quantity selection and bag integration.
+- **Scene 05 — Collection & Flip Cart ([src/components/products/CollectionShowcase.tsx](src/components/products/CollectionShowcase.tsx), [src/components/cart/CartDrawer.tsx](src/components/cart/CartDrawer.tsx)):** Alternating themed perfume sections, dynamic `/product/:slug` detail pages, and `GSAP Flip` animations inside the `localStorage`-persisted Zustand shopping bag.
 
-### 2. Replacing Products & Pricing
-Edit [`src/data/products.ts`](src/data/products.ts):
-- Update the `PRODUCTS` array (names, categories, descriptions, `priceInr`, `variants`, `features`, `specs`, and `images` paths).
-- Update `STORYTELLING_STAGES` (the 3 scroll-triggered chapters) and `DETAIL_SHOWCASE_BLOCKS`.
+---
 
-### 3. Replacing Images & Hero Video
-Drop your media files into `public/`:
-- **Hero Video:** Replace `public/videos/hero.mp4` (recommended: 10–15s H.264 MP4, muted, ~1080p/1440p).
-- **Hero Poster Fallback:** Replace `public/images/hero-poster.jpg`.
-- **Brand Statement Backdrop:** Replace `public/images/brand-statement.jpg`.
-- **Product Photography:** Replace files in `public/products/` (`kova-one-main.jpg`, `kova-one-detail.jpg`, `kova-arc-main.jpg`, `kova-pulse-main.jpg`, `kova-dock-main.jpg`).
+## Replacing Assets & Products
 
-### 4. Customizing Colors & Design Tokens
-Edit the CSS custom properties at the top of [`src/app/globals.css`](src/app/globals.css):
-- `--color-bg-primary` (`#0A0A0A`)
-- `--color-bg-secondary` (`#F5F5F3`)
-- `--color-text-dark` (`#111111`)
-- `--color-text-light` (`#FFFFFF`)
-- `--color-text-secondary` (`#8C8C8C`)
-- `--color-accent` (`#B49B72`)
+- **Perfume Catalog & Notes:** Edit `PERFUMES` and `BRAND_STORY_COPY` in [src/data/perfumes.ts](src/data/perfumes.ts).
+- **Intro Video & Poster:** Replace `public/assets/videos/intro.mp4` and `public/assets/brand/hero-poster.jpg`.
+- **Product & Ingredient Images:** Replace files in `public/assets/products/` and `public/assets/ingredients/`.
+- **Color Tokens & Typography:** Edit CSS variables in [src/styles/index.css](src/styles/index.css).

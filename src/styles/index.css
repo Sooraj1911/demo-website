@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   MAISON KOVA — LUXURY HAUTE PARFUMERIE DESIGN SYSTEM
+   ========================================================================== */
+:root {
+  --color-midnight: #0b0b0d;
+  --color-charcoal: #171719;
+  --color-gold: #c6a675;
+  --color-gold-soft: #d9bf94;
+  --color-ivory: #f5f0e8;
+  --color-beige: #e2d5c3;
+  --color-amber: #8b542f;
+  --color-ink-muted: #9a9389;
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+@theme inline {
+  --color-midnight: var(--color-midnight);
+  --color-charcoal: var(--color-charcoal);
+  --color-gold: var(--color-gold);
+  --color-ivory: var(--color-ivory);
+  --color-beige: var(--color-beige);
+  --color-amber: var(--color-amber);
+  --font-serif: var(--font-serif);
+  --font-sans: var(--font-sans);
+}
+
+html {
+  background-color: var(--color-midnight);
+  color: var(--color-ivory);
+  font-family: var(--font-sans);
+  scroll-behavior: auto; /* Managed by Lenis */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--color-midnight);
+  color: var(--color-ivory);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+::selection {
+  background-color: var(--color-gold);
+  color: var(--color-midnight);
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+}
+
+/* Subtle luxury film-grain overlay (GPU-friendly opacity) */
+.film-grain {
+  background-image: radial-gradient(rgba(245, 240, 232, 0.045) 1px, transparent 0);
+  background-size: 3px 3px;
+}
+
+/* Glass reflection sheen */
+.glass-reflection {
+  background: linear-gradient(
+    135deg,
+    rgba(245, 240, 232, 0.08) 0%,
+    rgba(245, 240, 232, 0.01) 45%,
+    rgba(198, 166, 117, 0.06) 100%
+  );
+  border: 1px solid rgba(245, 240, 232, 0.12);
+}
+
+/* Editorial clamp display typography */
+.text-display-xl {
+  font-family: var(--font-serif);
+  font-size: clamp(2.85rem, 6.8vw, 6.25rem);
+  line-height: 0.96;
+  letter-spacing: -0.025em;
+}
+
+.text-display-lg {
+  font-family: var(--font-serif);
+  font-size: clamp(2.25rem, 4.8vw, 4.5rem);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+}
+
+.text-display-md {
+  font-family: var(--font-serif);
+  font-size: clamp(1.75rem, 3.2vw, 3rem);
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

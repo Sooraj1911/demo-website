@@ -1,12 +1,11 @@
-"use client";
-
 import React, { useEffect } from "react";
+import Lenis from "lenis";
+import { gsap, ScrollTrigger } from "@/utils/gsapConfig";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 
 declare global {
   interface Window {
-    __goToSlideById?: (id: string) => void;
-    __goToSlideIndex?: (index: number) => void;
+    __lenis?: Lenis;
   }
 }
 
@@ -14,37 +13,57 @@ export function SmoothScroll({ children }: { children: React.ReactNode }) {
   const prefersReducedMotion = usePrefersReducedMotion();
 
   useEffect(() => {
-    if (prefersReducedMotion) return;
-    // SlideDeck handles full-viewport slide transitions cleanly.
+    if (prefersReducedMotion) {
+      ScrollTrigger.refresh();
+      return;
+    }
+
+    const lenis = new Lenis({
+      duration: 1.2,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true,
+      wheelMultiplier: 0.95,
+      touchMultiplier: 1.4,
+    });
+
+    window.__lenis = lenis;
+    lenis.on("scroll", ScrollTrigger.update);
+
+    const raf = (time: number) => {
+      lenis.raf(time * 1000);
+    };
+
+    gsap.ticker.add(raf);
+    gsap.ticker.lagSmoothing(0);
+
+    return () => {
+      gsap.ticker.remove(raf);
+      lenis.destroy();
+      delete window.__lenis;
+    };
   }, [prefersReducedMotion]);
 
   return <>{children}</>;
 }
 
-/**
- * Navigates to a target slide by section selector (e.g. "#collection", "#top")
- * using the SlideDeck controller when mounted, with smooth scroll fallback.
- */
-export function scrollToSection(href: string) {
+export function scrollToTarget(target: string | number) {
   if (typeof window === "undefined") return;
-
-  if (href === "#" || href === "#top" || href === "#hero") {
-    if (window.__goToSlideIndex) {
-      window.__goToSlideIndex(0);
-      return;
+  if (typeof target === "number" || target === "#top") {
+    const pos = typeof target === "number" ? target : 0;
+    if (window.__lenis) {
+      window.__lenis.scrollTo(pos, { duration: 1.25 });
+    } else {
+      window.scrollTo({ top: pos, behavior: "smooth" });
     }
-    window.scrollTo({ top: 0, behavior: "smooth" });
     return;
   }
 
-  const id = href.replace(/^#/, "");
-  if (window.__goToSlideById) {
-    window.__goToSlideById(id);
-    return;
-  }
+  const el = document.querySelector(target);
+  if (!el) return;
 
-  const target = document.querySelector(href);
-  if (target) {
-    target.scrollIntoView({ behavior: "smooth" });
+  if (window.__lenis) {
+    window.__lenis.scrollTo(el as HTMLElement, { duration: 1.25 });
+  } else {
+    el.scrollIntoView({ behavior: "smooth" });
   }
 }
