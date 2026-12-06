@@ -372,12 +372,12 @@ export function InteractivePerfumeSpray() {
             type="button"
             onClick={handleActivate}
             disabled={isActivated || isBusy}
-            className="mt-6 text-xs font-medium tracking-[0.22em] uppercase text-[#6E6459] transition-colors hover:text-[#0B0B0D] cursor-pointer disabled:pointer-events-none"
+            className="mt-5 min-h-[44px] px-4 text-xs font-medium tracking-[0.2em] uppercase text-[#4A4137] transition-colors hover:text-[#0B0B0D] cursor-pointer disabled:pointer-events-none"
           >
-            <span className="hidden md:inline">
+            <span className="hidden lg:inline">
               Click to Experience the Fragrance
             </span>
-            <span className="md:hidden">Tap to Spray</span>
+            <span className="lg:hidden">Tap to Spray</span>
           </button>
         </div>
 

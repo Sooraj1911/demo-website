@@ -119,7 +119,7 @@ export function CollectionShowcase() {
                     <button
                       type="button"
                       onClick={() => addItem(perfume, perfume.sizes[0], 1, true)}
-                      className="border border-current/25 px-6 py-3.5 text-xs font-medium tracking-[0.18em] uppercase transition-colors hover:border-current cursor-pointer"
+                      className="min-h-[44px] border border-current/30 px-6 py-3 text-xs font-medium tracking-[0.18em] uppercase transition-colors hover:border-current cursor-pointer"
                     >
                       Add to Bag
                     </button>

@@ -232,7 +232,7 @@ export function ProductStorytelling() {
                   <button
                     type="button"
                     onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-                    className="flex h-9 w-9 items-center justify-center text-[#F5F0E8] hover:bg-[#F5F0E8]/10 cursor-pointer"
+                    className="flex h-11 w-11 items-center justify-center text-[#F5F0E8] hover:bg-[#F5F0E8]/10 cursor-pointer"
                     aria-label="Decrease quantity"
                   >
                     <Minus className="h-3.5 w-3.5" />
@@ -243,7 +243,7 @@ export function ProductStorytelling() {
                   <button
                     type="button"
                     onClick={() => setQuantity((q) => q + 1)}
-                    className="flex h-9 w-9 items-center justify-center text-[#F5F0E8] hover:bg-[#F5F0E8]/10 cursor-pointer"
+                    className="flex h-11 w-11 items-center justify-center text-[#F5F0E8] hover:bg-[#F5F0E8]/10 cursor-pointer"
                     aria-label="Increase quantity"
                   >
                     <Plus className="h-3.5 w-3.5" />

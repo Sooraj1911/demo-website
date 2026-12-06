@@ -41,6 +41,8 @@ export function CartDrawer() {
     if (!backdrop || !panel) return;
 
     if (isOpen) {
+      document.body.style.overflow = "hidden";
+      window.__lenis?.stop();
       gsap.set(backdrop, { display: "flex" });
       gsap
         .timeline()
@@ -52,6 +54,8 @@ export function CartDrawer() {
           0
         );
     } else {
+      document.body.style.overflow = "";
+      window.__lenis?.start();
       gsap
         .timeline({
           onComplete: () => {
@@ -61,6 +65,11 @@ export function CartDrawer() {
         .to(panel, { x: "100%", duration: 0.35, ease: GSAP_EASE.cinematic })
         .to(backdrop, { opacity: 0, duration: 0.25 }, 0.1);
     }
+
+    return () => {
+      document.body.style.overflow = "";
+      window.__lenis?.start();
+    };
   }, [isOpen]);
 
   useEffect(() => {
@@ -129,7 +138,7 @@ export function CartDrawer() {
             <button
               type="button"
               onClick={closeBag}
-              className="p-1.5 text-[#9A9389] transition-colors hover:text-[#F5F0E8] cursor-pointer"
+              className="flex min-h-[44px] min-w-[44px] items-center justify-center text-[#9A9389] transition-colors hover:text-[#F5F0E8] cursor-pointer"
               aria-label="Close shopping bag"
             >
               <X className="h-5 w-5 stroke-[1.5]" />

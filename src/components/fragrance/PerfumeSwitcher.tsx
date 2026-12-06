@@ -30,10 +30,10 @@ export function PerfumeSwitcher({
             type="button"
             disabled={disabled}
             onClick={() => onSelect(p)}
-            className={`border px-3.5 py-1.5 text-[10px] font-medium tracking-[0.18em] uppercase transition-all cursor-pointer disabled:opacity-50 ${
+            className={`min-h-[44px] border px-4 py-2 text-[11px] font-medium tracking-[0.16em] uppercase transition-all cursor-pointer disabled:opacity-50 ${
               active
                 ? "border-[#0B0B0D] bg-[#0B0B0D] text-[#F5F0E8]"
-                : "border-[#0B0B0D]/15 bg-white/60 text-[#0B0B0D]/75 hover:border-[#0B0B0D]"
+                : "border-[#0B0B0D]/20 bg-white/80 text-[#0B0B0D] hover:border-[#0B0B0D]"
             }`}
           >
             {p.name}

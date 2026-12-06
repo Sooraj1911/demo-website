@@ -18,6 +18,8 @@ export function FragranceNotes() {
   const prefersReducedMotion = usePrefersReducedMotion();
 
   const note = SIGNATURE_PERFUME.notes[activeTier];
+  const isLightBg = activeTier === "top";
+  const accentTextClass = isLightBg ? "text-[#7A4A28]" : "text-[#C6A675]";
 
   useGSAP(
     () => {
@@ -64,7 +66,7 @@ export function FragranceNotes() {
         {/* Header & Interactive Tabs */}
         <div className="mb-14 flex flex-col justify-between gap-6 border-b border-current/15 pb-8 md:flex-row md:items-end">
           <div>
-            <p className="text-[11px] font-medium tracking-[0.28em] uppercase text-[#C6A675]">
+            <p className={`text-[11px] font-medium tracking-[0.28em] uppercase ${accentTextClass}`}>
               OLFACTORY PYRAMID · {SIGNATURE_PERFUME.name}
             </p>
             <h2 className="mt-3 text-display-md font-light">
@@ -86,10 +88,10 @@ export function FragranceNotes() {
                   aria-selected={isActive}
                   type="button"
                   onClick={() => setActiveTier(key)}
-                  className={`border px-5 py-2.5 text-[11px] font-medium tracking-[0.18em] uppercase transition-all cursor-pointer ${
+                  className={`min-h-[44px] border px-5 py-2.5 text-[11px] font-medium tracking-[0.18em] uppercase transition-all cursor-pointer ${
                     isActive
                       ? "border-[#C6A675] bg-[#C6A675] text-[#0B0B0D]"
-                      : "border-current/20 opacity-70 hover:opacity-100"
+                      : "border-current/25 opacity-85 hover:opacity-100"
                   }`}
                 >
                   {label}
@@ -117,18 +119,18 @@ export function FragranceNotes() {
           </div>
 
           <div ref={contentRef} className="lg:col-span-6">
-            <p className="text-[11px] font-medium tracking-[0.26em] uppercase text-[#C6A675]">
+            <p className={`text-[11px] font-medium tracking-[0.26em] uppercase ${accentTextClass}`}>
               {note.tier}
             </p>
             <h3 className="mt-3 text-display-md font-light">{note.subtitle}</h3>
-            <p className="mt-5 max-w-lg text-base font-light leading-relaxed opacity-85 md:text-lg">
+            <p className="mt-5 max-w-lg text-base font-light leading-relaxed opacity-90 md:text-lg">
               {note.description}
             </p>
 
-            <div className="mt-9 grid grid-cols-2 gap-4 border-t border-current/15 pt-8 sm:grid-cols-3">
+            <div className="mt-9 grid grid-cols-1 gap-4 border-t border-current/15 pt-8 sm:grid-cols-3">
               {note.ingredients.map((ing, idx) => (
-                <div key={ing} className="border border-current/15 p-4">
-                  <span className="block font-mono text-[10px] tracking-[0.2em] text-[#C6A675]">
+                <div key={ing} className="border border-current/20 p-4">
+                  <span className={`block font-mono text-[10px] tracking-[0.2em] ${accentTextClass}`}>
                     0{idx + 1}
                   </span>
                   <span className="mt-2 block text-sm font-medium tracking-wide">

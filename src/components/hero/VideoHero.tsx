@@ -1,4 +1,5 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import { Pause, Play } from "lucide-react";
 import { BRAND_STORY_COPY } from "@/data/perfumes";
 import { HeroAnimation } from "@/components/hero/HeroAnimation";
 import { scrollToTarget } from "@/components/animations/SmoothScroll";
@@ -8,6 +9,7 @@ import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 export function VideoHero() {
   const sectionRef = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
+  const [isPlaying, setIsPlaying] = useState(true);
   const isMobile = useMediaQuery("(max-width: 767px)");
   const prefersReducedMotion = usePrefersReducedMotion();
 
@@ -21,7 +23,7 @@ export function VideoHero() {
       (entries) => {
         const entry = entries[0];
         if (!entry) return;
-        if (entry.isIntersecting) {
+        if (entry.isIntersecting && isPlaying) {
           video.play().catch(() => {});
         } else {
           video.pause();
@@ -32,7 +34,19 @@ export function VideoHero() {
 
     observer.observe(section);
     return () => observer.disconnect();
-  }, [prefersReducedMotion]);
+  }, [prefersReducedMotion, isPlaying]);
+
+  const togglePlayback = () => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (video.paused) {
+      video.play().catch(() => {});
+      setIsPlaying(true);
+    } else {
+      video.pause();
+      setIsPlaying(false);
+    }
+  };
 
   const videoSrc = isMobile
     ? BRAND_STORY_COPY.introVideo
@@ -53,8 +67,8 @@ export function VideoHero() {
           >
             <img
               src={BRAND_STORY_COPY.heroPoster}
-              alt=""
-              className="absolute inset-0 h-full w-full object-cover"
+              alt="Maison KOVA hero campaign backdrop"
+              className="absolute inset-0 h-full w-full object-cover object-center"
             />
             <video
               ref={videoRef}
@@ -64,11 +78,11 @@ export function VideoHero() {
               playsInline
               preload="auto"
               poster={BRAND_STORY_COPY.heroPoster}
-              className="relative h-full w-full object-cover"
+              className="relative h-full w-full object-cover object-center"
             >
               <source src={videoSrc} type="video/mp4" />
             </video>
-            <div className="absolute inset-0 bg-gradient-to-t from-[#0B0B0D]/70 via-transparent to-[#0B0B0D]/45" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#0B0B0D]/75 via-transparent to-[#0B0B0D]/55" />
           </div>
 
           {/* Animated Scroll Indicator */}
@@ -76,11 +90,25 @@ export function VideoHero() {
             ref={scrollHintRef}
             type="button"
             onClick={() => scrollToTarget("#interactive-spray")}
-            className="relative z-10 mb-7 flex flex-col items-center gap-2 text-[10px] tracking-[0.26em] uppercase text-[#E2D5C3]/85 transition-colors hover:text-[#C6A675] cursor-pointer"
+            className="relative z-10 mb-6 flex min-h-[44px] flex-col items-center justify-center gap-2 px-4 text-[11px] font-medium tracking-[0.24em] uppercase text-[#F5F0E8] transition-colors hover:text-[#C6A675] cursor-pointer sm:mb-8"
             aria-label="Scroll to interactive spray experience"
           >
             <span>Scroll to Discover</span>
-            <span className="h-7 w-[1px] bg-gradient-to-b from-[#C6A675] to-transparent" />
+            <span className="h-6 w-[1px] bg-gradient-to-b from-[#C6A675] to-transparent" />
+          </button>
+
+          {/* Accessible Video Pause/Play Control */}
+          <button
+            type="button"
+            onClick={togglePlayback}
+            className="absolute right-4 bottom-6 z-20 flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-[#F5F0E8]/25 bg-[#0B0B0D]/65 text-[#F5F0E8] backdrop-blur-md transition-colors hover:border-[#C6A675] hover:text-[#C6A675] cursor-pointer sm:right-8 sm:bottom-8"
+            aria-label={isPlaying ? "Pause background video" : "Play background video"}
+          >
+            {isPlaying ? (
+              <Pause className="h-4 w-4" />
+            ) : (
+              <Play className="h-4 w-4 ml-0.5" />
+            )}
           </button>
         </section>
       )}

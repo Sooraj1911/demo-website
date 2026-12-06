@@ -89,18 +89,30 @@ export function CheckoutPage() {
                 01 · Client Information
               </h2>
               <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
-                <input
-                  required
-                  type="text"
-                  placeholder="Full Name"
-                  className="border border-[#F5F0E8]/20 bg-[#0B0B0D] px-4 py-3 text-sm text-[#F5F0E8] focus:border-[#C6A675] focus:outline-none"
-                />
-                <input
-                  required
-                  type="email"
-                  placeholder="Email Address"
-                  className="border border-[#F5F0E8]/20 bg-[#0B0B0D] px-4 py-3 text-sm text-[#F5F0E8] focus:border-[#C6A675] focus:outline-none"
-                />
+                <div>
+                  <label htmlFor="client-name" className="mb-1.5 block text-xs text-[#E2D5C3]">
+                    Full Name
+                  </label>
+                  <input
+                    id="client-name"
+                    required
+                    type="text"
+                    placeholder="Full Name"
+                    className="w-full border border-[#F5F0E8]/25 bg-[#0B0B0D] px-4 py-3 text-base text-[#F5F0E8] placeholder:text-[#9A9389] focus:border-[#C6A675] focus:outline-none sm:text-sm"
+                  />
+                </div>
+                <div>
+                  <label htmlFor="client-email" className="mb-1.5 block text-xs text-[#E2D5C3]">
+                    Email Address
+                  </label>
+                  <input
+                    id="client-email"
+                    required
+                    type="email"
+                    placeholder="Email Address"
+                    className="w-full border border-[#F5F0E8]/25 bg-[#0B0B0D] px-4 py-3 text-base text-[#F5F0E8] placeholder:text-[#9A9389] focus:border-[#C6A675] focus:outline-none sm:text-sm"
+                  />
+                </div>
               </div>
             </div>
 
@@ -109,24 +121,42 @@ export function CheckoutPage() {
                 02 · Delivery Address
               </h2>
               <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
-                <input
-                  required
-                  type="text"
-                  placeholder="Street Address"
-                  className="sm:col-span-2 border border-[#F5F0E8]/20 bg-[#0B0B0D] px-4 py-3 text-sm text-[#F5F0E8] focus:border-[#C6A675] focus:outline-none"
-                />
-                <input
-                  required
-                  type="text"
-                  placeholder="City"
-                  className="border border-[#F5F0E8]/20 bg-[#0B0B0D] px-4 py-3 text-sm text-[#F5F0E8] focus:border-[#C6A675] focus:outline-none"
-                />
-                <input
-                  required
-                  type="text"
-                  placeholder="Postal Code"
-                  className="border border-[#F5F0E8]/20 bg-[#0B0B0D] px-4 py-3 text-sm text-[#F5F0E8] focus:border-[#C6A675] focus:outline-none"
-                />
+                <div className="sm:col-span-2">
+                  <label htmlFor="street-address" className="mb-1.5 block text-xs text-[#E2D5C3]">
+                    Street Address
+                  </label>
+                  <input
+                    id="street-address"
+                    required
+                    type="text"
+                    placeholder="Street Address"
+                    className="w-full border border-[#F5F0E8]/25 bg-[#0B0B0D] px-4 py-3 text-base text-[#F5F0E8] placeholder:text-[#9A9389] focus:border-[#C6A675] focus:outline-none sm:text-sm"
+                  />
+                </div>
+                <div>
+                  <label htmlFor="city" className="mb-1.5 block text-xs text-[#E2D5C3]">
+                    City
+                  </label>
+                  <input
+                    id="city"
+                    required
+                    type="text"
+                    placeholder="City"
+                    className="w-full border border-[#F5F0E8]/25 bg-[#0B0B0D] px-4 py-3 text-base text-[#F5F0E8] placeholder:text-[#9A9389] focus:border-[#C6A675] focus:outline-none sm:text-sm"
+                  />
+                </div>
+                <div>
+                  <label htmlFor="postal-code" className="mb-1.5 block text-xs text-[#E2D5C3]">
+                    Postal Code
+                  </label>
+                  <input
+                    id="postal-code"
+                    required
+                    type="text"
+                    placeholder="Postal Code"
+                    className="w-full border border-[#F5F0E8]/25 bg-[#0B0B0D] px-4 py-3 text-base text-[#F5F0E8] placeholder:text-[#9A9389] focus:border-[#C6A675] focus:outline-none sm:text-sm"
+                  />
+                </div>
               </div>
             </div>
 

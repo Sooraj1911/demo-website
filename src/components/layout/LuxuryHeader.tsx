@@ -60,6 +60,21 @@ export function LuxuryHeader() {
     );
   }, [totalCount]);
 
+  // Lock background scroll while fullscreen mobile menu is open
+  useEffect(() => {
+    if (mobileOpen) {
+      document.body.style.overflow = "hidden";
+      window.__lenis?.stop();
+    } else {
+      document.body.style.overflow = "";
+      window.__lenis?.start();
+    }
+    return () => {
+      document.body.style.overflow = "";
+      window.__lenis?.start();
+    };
+  }, [mobileOpen]);
+
   // Animate fullscreen mobile drawer
   useEffect(() => {
     const drawer = mobileDrawerRef.current;
@@ -123,10 +138,10 @@ export function LuxuryHeader() {
     <>
       <header
         ref={headerRef}
-        className={`fixed top-0 left-0 right-0 z-40 transition-all duration-400 ${
+        className={`fixed top-0 left-0 right-0 z-40 pt-[env(safe-area-inset-top)] transition-all duration-400 ${
           scrolled
-            ? "border-b border-[#F5F0E8]/10 bg-[#0B0B0D]/88 py-4 backdrop-blur-md"
-            : "bg-transparent py-6"
+            ? "border-b border-[#F5F0E8]/12 bg-[#0B0B0D]/92 py-3.5 backdrop-blur-md"
+            : "bg-gradient-to-b from-[#0B0B0D]/70 to-transparent py-5"
         }`}
       >
         <div className="mx-auto flex max-w-[1440px] items-center justify-between px-6 md:px-12">
@@ -161,13 +176,13 @@ export function LuxuryHeader() {
             ))}
           </nav>
 
-          {/* Bag & Mobile Trigger */}
-          <div className="flex items-center gap-5">
+          {/* Bag & Mobile Trigger (44x44px minimum touch targets) */}
+          <div className="flex items-center gap-2 sm:gap-4">
             <button
               type="button"
               data-nav-item
               onClick={openBag}
-              className="group flex items-center gap-2.5 text-xs tracking-[0.18em] uppercase text-[#F5F0E8] transition-colors hover:text-[#C6A675] cursor-pointer"
+              className="group flex min-h-[44px] min-w-[44px] items-center justify-center gap-2 px-2 text-xs tracking-[0.18em] uppercase text-[#F5F0E8] transition-colors hover:text-[#C6A675] cursor-pointer"
               aria-label={`Open shopping bag (${totalCount} items)`}
             >
               <ShoppingBag className="h-[18px] w-[18px] stroke-[1.5]" />
@@ -182,7 +197,7 @@ export function LuxuryHeader() {
             <button
               type="button"
               onClick={() => setMobileOpen(true)}
-              className="flex items-center justify-center p-1.5 text-[#F5F0E8] md:hidden cursor-pointer"
+              className="flex min-h-[44px] min-w-[44px] items-center justify-center text-[#F5F0E8] md:hidden cursor-pointer"
               aria-label="Open navigation menu"
             >
               <Menu className="h-5 w-5 stroke-[1.5]" />
@@ -195,7 +210,7 @@ export function LuxuryHeader() {
       <div
         ref={mobileDrawerRef}
         style={{ display: "none" }}
-        className="fixed inset-0 z-50 flex-col justify-between bg-[#0B0B0D] px-6 py-6 text-[#F5F0E8] md:hidden"
+        className="fixed inset-0 z-50 flex-col justify-between bg-[#0B0B0D] px-6 pt-[max(1.5rem,env(safe-area-inset-top))] pb-[max(1.5rem,env(safe-area-inset-bottom))] text-[#F5F0E8] md:hidden"
         aria-label="Mobile Navigation"
       >
         <div className="flex items-center justify-between">
@@ -208,7 +223,7 @@ export function LuxuryHeader() {
           <button
             type="button"
             onClick={() => setMobileOpen(false)}
-            className="p-2 text-[#F5F0E8]/80 hover:text-[#F5F0E8] cursor-pointer"
+            className="flex min-h-[44px] min-w-[44px] items-center justify-center text-[#F5F0E8]/90 hover:text-[#F5F0E8] cursor-pointer"
             aria-label="Close navigation menu"
           >
             <X className="h-6 w-6 stroke-[1.5]" />

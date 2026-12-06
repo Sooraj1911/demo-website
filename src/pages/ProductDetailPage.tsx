@@ -55,7 +55,7 @@ export function ProductDetailPage() {
         backgroundColor: perfume.theme.bg,
         color: perfume.theme.text,
       }}
-      className="min-h-screen pt-24 transition-colors duration-500"
+      className="min-h-screen pt-24 pb-20 transition-colors duration-500 md:pb-0"
     >
       <div className="mx-auto max-w-[1440px] px-6 py-10 md:px-12 md:py-16">
         <button
